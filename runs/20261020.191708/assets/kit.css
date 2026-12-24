@@ -79,6 +79,24 @@ p.note { color: var(--muted); margin: .2rem 0 .8rem; font-size: .82rem; }
 /* ── incident report ────────────────────────────────────────── */
 section.block { margin: 0 0 1.5rem; }
 section.block h3 { font-size: .84rem; margin: 1.2rem 0 .4rem; text-transform: uppercase; letter-spacing: .1em; }
+pre.console {
+  background: #0d1117; color: #d0d7de; border: 1px solid #30363d; border-radius: 6px;
+  padding: .9rem 1rem; font-size: .8rem; line-height: 1.4; white-space: pre; word-break: normal;
+  overflow: auto; max-height: 75vh;
+}
+pre.console.full { max-height: none; }
+pre.console .b { font-weight: 700; }
+pre.console .d { opacity: .6; }
+pre.console .c31, pre.console .c91 { color: #ff7b72; }
+pre.console .c32, pre.console .c92 { color: #3fb950; }
+pre.console .c33, pre.console .c93 { color: #d29922; }
+pre.console .c34, pre.console .c94 { color: #58a6ff; }
+pre.console .c35, pre.console .c95 { color: #bc8cff; }
+pre.console .c36, pre.console .c96 { color: #39c5cf; }
+pre.console .c30, pre.console .c90 { color: #8b949e; }
+pre.console .c37, pre.console .c97 { color: #f0f6fc; }
+.consolenav { font-size: .82rem; margin: -.2rem 0 .5rem; }
+.consolenav a { margin-right: 1rem; }
 pre.diff { line-height: 1.5; }
 pre.diff .add { display: block; background: #eaf5ee; color: var(--pass); }
 pre.diff .del { display: block; background: #fbecea; color: var(--fail); }
