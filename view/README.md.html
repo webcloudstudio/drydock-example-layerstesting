@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README.md</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>README.md</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../README.md">Raw file</a></div></header>
+<article class="doc"><h1>LayersTesting</h1>
+<p>A Drydock UAT kit that exercises the language and persistence layers with a command-line cash ledger. The brief is original to this kit.</p>
+<div class="scroll"><table><thead><tr><th>Path</th><th>Role</th></tr></thead><tbody><tr><td><code>sources/INSTRUCTIONS.md</code></td><td>The specification imported into the Target.</td></tr><tr><td><code>sources/seed_*.csv</code></td><td>Known dataset: 4 accounts, 7 categories, 120 transactions; plus an 11-row file rejected on row 11.</td></tr><tr><td><code>bin/run.sh</code></td><td>The grader. Staged into the build as <code>sources/run.sh</code>; <code>acceptance.full</code> runs it.</td></tr><tr><td><code>inputs/</code></td><td>Frozen <code>SEA_TRIALS.md</code>, <code>TECHNOLOGY_STACK.md</code>, <code>COMPASS.md</code>, <code>METADATA.md</code>, plus <code>_python</code> / <code>_go</code> versions.</td></tr></tbody></table></div>
+<h2>Grading</h2>
+<p><code>bin/run.sh [APP]</code> runs <code>APP/ledger</code> (default: the current directory) against a fresh database and makes 43 checks of exit code and standard output:</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Checks</th></tr></thead><tbody><tr><td>A</td><td><code>init</code>, empty <code>count</code></td></tr><tr><td>B</td><td>load 4 + 7 + 120 rows, <code>count</code></td></tr><tr><td>C</td><td><code>report balances</code>, <code>categories</code>, <code>monthly</code> over the seed</td></tr><tr><td>D</td><td>rejected loads leave 120 rows</td></tr><tr><td>E</td><td>account add / duplicate / get / rename / not found / in use / delete</td></tr><tr><td>F</td><td>transaction post / get / amend / not found / bad category, amount, date / delete / id reuse</td></tr><tr><td>G</td><td>atomic transfer; transfer, post, amend, delete refused on a negative balance</td></tr><tr><td>H</td><td>the three reports after the changes</td></tr><tr><td>U</td><td>usage errors</td></tr><tr><td>Z</td><td>re-<code>init</code> clears ledger records</td></tr></tbody></table></div>
+<p>Exit <code>0</code> only when all 43 pass. The database is a temporary SQLite file unless <code>DATABASE_URL</code> is set, so <code>DATABASE_URL=postgresql://... bin/run.sh APP</code> grades the same build against PostgreSQL.</p>
+<h2>Variants</h2>
+<p><code>uat.json</code> reads the canonical files. Three of them have a <code>_python</code> and a <code>_go</code> version. Copy one language&#x27;s versions over the canonical files and commit; the exam and known answers do not change.</p>
+<div class="scroll"><table><thead><tr><th>Canonical file</th><th>Varies by</th></tr></thead><tbody><tr><td><code>inputs/TECHNOLOGY_STACK.md</code></td><td>Language, test-runner rows</td></tr><tr><td><code>inputs/METADATA.md</code></td><td><code>stack:</code> field, one sentence of <code>short_description</code></td></tr><tr><td><code>sources/INSTRUCTIONS.md</code></td><td><code>## Stack</code> section</td></tr></tbody></table></div>
+<pre><code>for f in inputs/TECHNOLOGY_STACK inputs/METADATA sources/INSTRUCTIONS; do cp &quot;${f}_go.md&quot; &quot;$f.md&quot;; done</code></pre>
+<p>The canonical files currently hold the Python versions. For PostgreSQL, replace <code>sqlite.md</code> with <code>postgres.md</code> in the stack file and <code>SQLite</code> in the brief&#x27;s <code>## Stack</code>. The Go stack has no <code>CLI</code> row because <code>cli.md</code> requires <code>python.md</code>.</p>
+<p>Analyze sees the brief, COMPASS, and METADATA&#x27;s description but not <code>TECHNOLOGY_STACK.md</code> or <code>uat.json</code>. Those three files never name a kit file the model cannot read.</p>
+<h2>Project acceptance boundary</h2>
+<p>Sea Trials gate observable ledger workflows: loading and retaining records, reports before and after changes, account and transaction operations, atomic rejection, non-negative balances, transfers, and CLI results. The supplied grader remains a required end-to-end check alongside these criteria. Initialization and reset are grader prerequisites, not standalone release gates; no criterion requires schema replacement or tests the database engine. Build instructions retain stack constraints and the application test-runner requirement.</p>
+<p>Contract revisions apply to future runs. Existing runs and their checksummed evidence retain the inputs and verdicts captured when they ran.</p></article>
+</main>
+</body>
+</html>
